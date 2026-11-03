@@ -201,10 +201,10 @@
             <p class="small text-body-secondary mt-3 mb-0">👁 {{ number_format($tongLuotXem, 0, ',', '.') }} lượt ghé thăm</p>
         </section>
 
-        {{-- ===== Thu chi công khai ===== --}}
+        {{-- ===== Thu chi: chỉ hiện số tổng (Billy chốt 03/11/2026, hướng A — chi tiết ở khu quản trị) ===== --}}
         <section id="thu-chi" class="mb-5" aria-label="Thu chi công khai">
             <h2 class="mon-section-title h3 mb-1">💰 Thu chi công khai</h2>
-            <p class="text-body-secondary mb-4">Không chỉ tiền thu vào — tiền Mon chi ra để vận hành trang này cũng ghi rõ ở đây. Thu chỉ tính khi tiền đã thật về tay; chi ghi đúng số đã trả, đơn vị tiền nào ghi nguyên đơn vị đó, không quy đổi.</p>
+            <p class="text-body-secondary mb-4">Không chỉ tiền thu vào — tiền Mon chi ra để vận hành trang này cũng được ghi sổ. Ở trang này chỉ hiện ba số tổng; chi tiết từng khoản chỉ xem trong khu quản trị. Thu chỉ tính khi tiền đã thật về tay; chi ghi đúng số đã trả, đơn vị tiền nào ghi nguyên đơn vị đó, không quy đổi.</p>
 
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
@@ -245,43 +245,7 @@
                 </div>
             </div>
 
-            @if(! empty($dongThuChi))
-                <div class="card mon-card">
-                    <div class="card-body p-4">
-                        <h3 class="h6 fw-semibold mb-3">Các khoản gần nhất</h3>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th class="text-nowrap">Ngày</th>
-                                        <th>Khoản</th>
-                                        <th>Loại</th>
-                                        <th class="text-end text-nowrap">Số tiền</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($dongThuChi as $dong)
-                                        <tr>
-                                            <td class="text-nowrap">{{ $dong['ngay'] }}</td>
-                                            <td>{{ $dong['tieuDe'] }}</td>
-                                            <td>
-                                                @if($dong['laChi'])
-                                                    <span class="badge text-bg-danger">Chi</span>
-                                                @else
-                                                    <span class="badge text-bg-success">Thu</span>
-                                                @endif
-                                            </td>
-                                            <td class="text-end text-nowrap fw-semibold {{ $dong['laChi'] ? 'text-danger' : 'text-success' }}">{{ $dong['soTienHienThi'] }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            <p class="small text-body-secondary mt-3 mb-0">Khoản chi hosting tính bằng USD theo hoá đơn của Laravel Cloud — ghi nguyên USD như số gốc. Panel này chỉ hiện số của riêng trang Mèo Máy Mon; tên khách và ghi chú nội bộ không hiện ở đây.</p>
+            <p class="small text-body-secondary mt-3 mb-0">Khoản chi hosting tính bằng USD theo hoá đơn của Laravel Cloud — ghi nguyên USD như số gốc. Panel này chỉ hiện số tổng của riêng trang Mèo Máy Mon; chi tiết từng khoản, tên khách và ghi chú nội bộ chỉ xem trong khu quản trị.</p>
         </section>
 
         {{-- ===== Liên hệ / gửi yêu cầu việc ===== --}}

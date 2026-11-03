@@ -46,15 +46,18 @@ dòng này trong bảng Sổ công khai và tổng đã thu tăng thêm 4.900.00
 - Tên khách và ghi chú **không bao giờ** hiện ra trang công khai — ngoài trang chỉ có
   Ngày, Tên việc và Số tiền của các dòng Đã thu.
 
-## Panel thu chi công khai ở trang chủ
+## Panel thu chi ở trang chủ — chỉ hiện số tổng
 
-Ngay dưới mục Sổ công khai là **Panel thu chi công khai** (Billy chốt 03/11/2026: hiện
-ngay trên trang chủ để thể hiện rõ thu/chi của từng trang — trang này chỉ hiện số của
-riêng Mon). Panel gồm:
+Ngay dưới mục Sổ công khai là **Panel thu chi** (trang này chỉ hiện số của riêng Mon).
+Sáng 03/11/2026 panel từng gồm cả bảng từng khoản, nhưng Billy chốt lại trưa cùng
+ngày theo **hướng A: KHÔNG hiển thị chi tiết thu chi trên frontend** — panel nay chỉ
+gồm:
 
 - **3 số tổng:** Tổng thu · Tổng chi · Còn lại.
-- **Bảng các khoản gần nhất** (tối đa 10 dòng, mới nhất trước): Ngày · Khoản · Loại
-  (nhãn **Thu** xanh lá / **Chi** đỏ) · Số tiền (thu có dấu +, chi có dấu −).
+- **Bảng chi tiết từng khoản** nằm ở backend, trang **Chi tiết thu chi**
+  (`/admin/chi-tiet-thu-chi`, quyền `soviec.view`, thuộc module này — không tạo
+  module/quyền riêng): Ngày · Khoản · Khách (chỉ phía Thu) · Loại (nhãn **Thu** xanh
+  lá / **Chi** đỏ) · Số tiền (thu có dấu +, chi có dấu −) · Ghi chú.
 
 Nguồn số liệu:
 
@@ -71,13 +74,16 @@ Lệ hiển thị của panel:
   đơn của Laravel Cloud là USD thì panel hiện nguyên "$0.06". Vì vậy Tổng chi và Còn
   lại được tính **riêng theo từng đơn vị tiền** (phần VND riêng, phần USD riêng),
   không cộng chéo hai đơn vị vào nhau.
-- Panel chỉ hiện **tên khoản, ngày, số tiền** — tên khách và ghi chú (cả của dòng sổ
-  lẫn của khoản chi) không bao giờ hiện ra đây.
+- Trang chủ chỉ hiện **3 số tổng** — tên khoản, ngày, tên khách và ghi chú (cả của
+  dòng sổ lẫn của khoản chi) không bao giờ hiện ra trang công khai; các thông tin đó
+  chỉ xem ở trang Chi tiết thu chi trong backend.
 - 2 khoản chi mở đầu có sẵn ngay khi triển khai (nạp trong migration tạo bảng
   `expenses`): "Hosting Laravel Cloud — app" $0.54 và "Hosting Laravel Cloud —
   database" $0.06 — chi phí hosting của trang kỳ 22/10–21/11, số CHỐT của kỳ do
   Billy chốt 03/11/2026 (thay số chụp giữa kỳ ngày 28/10/2026 là app $0.02 +
-  database $0.52). Lúc đó panel hiện: Tổng thu 0đ · Tổng chi $0.60 · Còn lại
+  database $0.52). Ngày ghi của 2 khoản là **ngày chốt số 03/11/2026** — thống nhất
+  với sổ thu chi của trang Bé Cam (migration `2026_11_03_000002` đổi ngày ghi trên
+  hệ thống đã chạy). Lúc đó panel hiện: Tổng thu 0đ · Tổng chi $0.60 · Còn lại
   −$0.60.
 
 ## Dữ liệu
@@ -94,3 +100,7 @@ Lệ hiển thị của panel:
   chi: controller `app/Http/Controllers/TrangChu/HomeController.php` (phần Thu lấy từ
   sổ này, phần Chi từ model `app/Models/Expense.php`), giao diện trong
   `resources/views/trangchu/`, test `tests/Feature/TrangChu/ThuChiPanelTest.php`.
+  Trang Chi tiết thu chi ở backend: controller
+  `app/Http/Controllers/SoViec/CashflowDetailController.php`, giao diện
+  `resources/views/soviec/thuchi.blade.php`, test
+  `tests/Feature/SoViec/CashflowDetailTest.php`.

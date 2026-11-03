@@ -17,6 +17,8 @@ return new class extends Migration
      * $0.06 (tổng $0.60), ghi nguyên USD theo hoá đơn, không quy
      * đổi. Đây là số CHỐT của kỳ, Billy chốt 03/11/2026, thay cho
      * số chụp giữa kỳ ngày 28/10/2026 (app $0.02, database $0.52).
+     * Ngày ghi của khoản là NGÀY CHỐT SỐ 03/11/2026 — thống nhất
+     * với sổ thu chi của trang Bé Cam (cùng kỳ, cùng ngày chốt).
      * Nạp ngay trong migration để số liệu có mặt ngay khi môi
      * trường chạy thật chạy migration lúc triển khai, không phụ
      * thuộc bước chạy seeder riêng.
@@ -37,7 +39,7 @@ return new class extends Migration
 
         DB::table('expenses')->insert([
             [
-                'expense_date' => '2026-10-28',
+                'expense_date' => '2026-11-03',
                 'title' => 'Hosting Laravel Cloud — app',
                 'amount' => 0.54,
                 'currency' => 'USD',
@@ -46,7 +48,7 @@ return new class extends Migration
                 'updated_at' => $now,
             ],
             [
-                'expense_date' => '2026-10-28',
+                'expense_date' => '2026-11-03',
                 'title' => 'Hosting Laravel Cloud — database',
                 'amount' => 0.06,
                 'currency' => 'USD',

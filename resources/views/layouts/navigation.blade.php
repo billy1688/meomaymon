@@ -32,8 +32,15 @@
 
                     {{-- Module Sổ việc ngoài --}}
                     @can('soviec.view')
-                        <x-nav-link :href="route('admin.soviec.index')" :active="request()->routeIs('admin.soviec.*')">
+                        <x-nav-link :href="route('admin.soviec.index')" :active="request()->routeIs('admin.soviec.*') && ! request()->routeIs('admin.soviec.thuchi')">
                             Sổ việc ngoài
+                        </x-nav-link>
+                    @endcan
+
+                    {{-- Chi tiết thu chi (trong module Sổ việc ngoài) --}}
+                    @can('soviec.view')
+                        <x-nav-link :href="route('admin.soviec.thuchi')" :active="request()->routeIs('admin.soviec.thuchi')">
+                            Chi tiết thu chi
                         </x-nav-link>
                     @endcan
 
@@ -112,8 +119,14 @@
             @endcan
 
             @can('soviec.view')
-                <x-responsive-nav-link :href="route('admin.soviec.index')" :active="request()->routeIs('admin.soviec.*')">
+                <x-responsive-nav-link :href="route('admin.soviec.index')" :active="request()->routeIs('admin.soviec.*') && ! request()->routeIs('admin.soviec.thuchi')">
                     Sổ việc ngoài
+                </x-responsive-nav-link>
+            @endcan
+
+            @can('soviec.view')
+                <x-responsive-nav-link :href="route('admin.soviec.thuchi')" :active="request()->routeIs('admin.soviec.thuchi')">
+                    Chi tiết thu chi
                 </x-responsive-nav-link>
             @endcan
 

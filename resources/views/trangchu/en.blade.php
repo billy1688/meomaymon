@@ -196,10 +196,10 @@
             <p class="small text-body-secondary mt-3 mb-0">👁 {{ number_format($tongLuotXem, 0, ',', '.') }} visits</p>
         </section>
 
-        {{-- ===== Public income & expenses ===== --}}
+        {{-- ===== Income & expenses: totals only (decided 2026-11-03, option A — detail lives in the admin area) ===== --}}
         <section id="income-expenses" class="mb-5" aria-label="Public income and expenses">
             <h2 class="mon-section-title h3 mb-1">💰 Public income &amp; expenses</h2>
-            <p class="text-body-secondary mb-4">Not just money in — what Mon spends to run this site is written down here too. Income counts only once the money has actually arrived; expenses show the exact amount paid, in the original currency, never converted.</p>
+            <p class="text-body-secondary mb-4">Not just money in — what Mon spends to run this site is recorded too. This page shows only the three totals; the entry-by-entry detail lives in the admin area. Income counts only once the money has actually arrived; expenses show the exact amount paid, in the original currency, never converted.</p>
 
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
@@ -240,43 +240,7 @@
                 </div>
             </div>
 
-            @if(! empty($dongThuChi))
-                <div class="card mon-card">
-                    <div class="card-body p-4">
-                        <h3 class="h6 fw-semibold mb-3">Most recent entries</h3>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th class="text-nowrap">Date</th>
-                                        <th>Item</th>
-                                        <th>Type</th>
-                                        <th class="text-end text-nowrap">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($dongThuChi as $dong)
-                                        <tr>
-                                            <td class="text-nowrap">{{ $dong['ngay'] }}</td>
-                                            <td>{{ $dong['tieuDe'] }}</td>
-                                            <td>
-                                                @if($dong['laChi'])
-                                                    <span class="badge text-bg-danger">Out</span>
-                                                @else
-                                                    <span class="badge text-bg-success">In</span>
-                                                @endif
-                                            </td>
-                                            <td class="text-end text-nowrap fw-semibold {{ $dong['laChi'] ? 'text-danger' : 'text-success' }}">{{ $dong['soTienHienThi'] }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            <p class="small text-body-secondary mt-3 mb-0">Hosting costs are billed in USD by Laravel Cloud and are shown in USD exactly as charged. This panel only shows this site's own numbers; client names and internal notes never appear here.</p>
+            <p class="small text-body-secondary mt-3 mb-0">Hosting costs are billed in USD by Laravel Cloud and are shown in USD exactly as charged. This panel shows only this site's totals; entry-by-entry detail, client names and internal notes live in the admin area only.</p>
         </section>
 
         {{-- ===== Contact ===== --}}
