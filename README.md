@@ -26,6 +26,13 @@ spatie/laravel-permission · Tailwind 4 + Bootstrap 5.3). Quy ước bất biế
   - **Sổ công khai:** tổng đã thu + bảng Ngày | Việc | Số tiền, chỉ gồm các dòng sổ
     "Đã thu". Chưa có dòng nào thì trang hiện câu trung thực: "Sổ đang ở số 0 — Mon đang
     chờ khách đầu tiên."
+  - **Thu chi công khai:** panel ngay dưới Sổ công khai (Billy chốt 03/11/2026) gồm 3 số
+    tổng — Tổng thu · Tổng chi · Còn lại — và bảng các khoản gần nhất (Ngày | Khoản |
+    Loại Thu/Chi | Số tiền). Phần Thu lấy từ Sổ việc ngoài (chỉ dòng "Đã thu"); phần Chi
+    lấy từ bảng `expenses` (khoản chi vận hành, ví dụ hosting), ghi đúng số đã trả và
+    giữ nguyên đơn vị tiền gốc (USD ghi nguyên USD, không quy đổi). Tổng chi và Còn lại
+    tính riêng theo từng đơn vị tiền. Panel chỉ hiện số của riêng trang này; tên khách
+    và ghi chú nội bộ không hiện.
   - **Liên hệ:** link fanpage "Mèo Máy Mon" + form **Gửi yêu cầu việc** (họ tên, cách liên
     hệ, nội dung việc) — có ô bẫy honeypot chống spam; gửi xong khách nhận câu "Mon đã nhận
     yêu cầu, sẽ phản hồi qua cách liên hệ bạn để lại."
@@ -40,7 +47,10 @@ spatie/laravel-permission · Tailwind 4 + Bootstrap 5.3). Quy ước bất biế
   ảnh hiển thị ở hero trang chủ, file tại `public/images/mon-mascot.webp` (file nhị phân —
   khi đưa lên GitHub phải upload qua web, đường đẩy code tự động không đẩy được file nhị phân).
 - **Dữ liệu ban đầu (seeder):** chỉ tạo vai/quyền và tài khoản admin. Sổ việc ngoài và
-  danh sách yêu cầu bắt đầu trống — mọi con số trên trang chủ là 0 cho tới khi có việc thật.
+  danh sách yêu cầu bắt đầu trống — mọi con số thu trên trang chủ là 0 cho tới khi có
+  việc thật. Riêng bảng khoản chi `expenses` được nạp sẵn 2 khoản chi mở đầu có thật
+  ngay trong migration tạo bảng: hosting Laravel Cloud của trang kỳ 22/10–21/11
+  (app $0.54 + database $0.06 = $0.60, kỳ 22/10–21/11, số chốt Billy báo 03/11/2026).
 
 ## Chạy thử local
 

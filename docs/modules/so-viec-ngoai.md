@@ -46,11 +46,51 @@ dòng này trong bảng Sổ công khai và tổng đã thu tăng thêm 4.900.00
 - Tên khách và ghi chú **không bao giờ** hiện ra trang công khai — ngoài trang chỉ có
   Ngày, Tên việc và Số tiền của các dòng Đã thu.
 
+## Panel thu chi công khai ở trang chủ
+
+Ngay dưới mục Sổ công khai là **Panel thu chi công khai** (Billy chốt 03/11/2026: hiện
+ngay trên trang chủ để thể hiện rõ thu/chi của từng trang — trang này chỉ hiện số của
+riêng Mon). Panel gồm:
+
+- **3 số tổng:** Tổng thu · Tổng chi · Còn lại.
+- **Bảng các khoản gần nhất** (tối đa 10 dòng, mới nhất trước): Ngày · Khoản · Loại
+  (nhãn **Thu** xanh lá / **Chi** đỏ) · Số tiền (thu có dấu +, chi có dấu −).
+
+Nguồn số liệu:
+
+- **Thu** lấy từ chính cuốn sổ này — chỉ các dòng **Đã thu**, tính như tổng thu của Sổ
+  công khai. Dòng Chưa thu không vào panel.
+- **Chi** lấy từ bảng `expenses` — các khoản chi vận hành của trang (ví dụ tiền
+  hosting). Mỗi khoản ghi: ngày, tên khoản, số tiền, đơn vị tiền (`VND`/`USD`), ghi chú
+  nội bộ. Bảng này hiện chưa có màn hình quản trị riêng: khoản chi mới được thêm bằng
+  migration dữ liệu hoặc thao tác trực tiếp trong database bởi đội nhà.
+
+Lệ hiển thị của panel:
+
+- **Đơn vị tiền nào ghi nguyên đơn vị đó, không quy đổi.** Ví dụ khoản chi hosting hoá
+  đơn của Laravel Cloud là USD thì panel hiện nguyên "$0.06". Vì vậy Tổng chi và Còn
+  lại được tính **riêng theo từng đơn vị tiền** (phần VND riêng, phần USD riêng),
+  không cộng chéo hai đơn vị vào nhau.
+- Panel chỉ hiện **tên khoản, ngày, số tiền** — tên khách và ghi chú (cả của dòng sổ
+  lẫn của khoản chi) không bao giờ hiện ra đây.
+- 2 khoản chi mở đầu có sẵn ngay khi triển khai (nạp trong migration tạo bảng
+  `expenses`): "Hosting Laravel Cloud — app" $0.54 và "Hosting Laravel Cloud —
+  database" $0.06 — chi phí hosting của trang kỳ 22/10–21/11, số CHỐT của kỳ do
+  Billy chốt 03/11/2026 (thay số chụp giữa kỳ ngày 28/10/2026 là app $0.02 +
+  database $0.52). Lúc đó panel hiện: Tổng thu 0đ · Tổng chi $0.60 · Còn lại
+  −$0.60.
+
 ## Dữ liệu
 
 - Bảng `work_ledger_entries`: `work_date` (ngày), `title` (tên việc), `client` (khách,
   để trống được), `amount` (số tiền, số nguyên đồng), `status` (`chua_thu` / `da_thu`),
   `note` (ghi chú).
+- Bảng `expenses` (khoản chi vận hành, phục vụ Panel thu chi): `expense_date` (ngày
+  chi), `title` (tên khoản), `amount` (số tiền, decimal — vì khoản USD có số lẻ như
+  0.06), `currency` (đơn vị tiền, mặc định `VND`), `note` (ghi chú, chỉ nội bộ).
 - Mã nguồn: controller `app/Http/Controllers/SoViec/WorkLedgerController.php`, model
   `app/Models/WorkLedgerEntry.php`, route `routes/soviec.php`, giao diện
-  `resources/views/soviec/`, test `tests/Feature/SoViec/WorkLedgerTest.php`.
+  `resources/views/soviec/`, test `tests/Feature/SoViec/WorkLedgerTest.php`. Panel thu
+  chi: controller `app/Http/Controllers/TrangChu/HomeController.php` (phần Thu lấy từ
+  sổ này, phần Chi từ model `app/Models/Expense.php`), giao diện trong
+  `resources/views/trangchu/`, test `tests/Feature/TrangChu/ThuChiPanelTest.php`.

@@ -196,6 +196,89 @@
             <p class="small text-body-secondary mt-3 mb-0">👁 {{ number_format($tongLuotXem, 0, ',', '.') }} visits</p>
         </section>
 
+        {{-- ===== Public income & expenses ===== --}}
+        <section id="income-expenses" class="mb-5" aria-label="Public income and expenses">
+            <h2 class="mon-section-title h3 mb-1">💰 Public income &amp; expenses</h2>
+            <p class="text-body-secondary mb-4">Not just money in — what Mon spends to run this site is written down here too. Income counts only once the money has actually arrived; expenses show the exact amount paid, in the original currency, never converted.</p>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <div class="card mon-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="small text-uppercase fw-semibold text-body-secondary mb-1">Total received</div>
+                            <div class="mon-price">{{ number_format($tongThu, 0, ',', '.') }} VND</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mon-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="small text-uppercase fw-semibold text-body-secondary mb-1">Total spent</div>
+                            <div class="mon-price">
+                                @forelse($tongChiHienThi as $dongTien)
+                                    <div>{{ $dongTien }}</div>
+                                @empty
+                                    0 VND
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mon-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="small text-uppercase fw-semibold text-body-secondary mb-1">Balance</div>
+                            <div class="mon-price">
+                                @forelse($conLaiHienThi as $dongTien)
+                                    <div>{{ $dongTien }}</div>
+                                @empty
+                                    0 VND
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if(! empty($dongThuChi))
+                <div class="card mon-card">
+                    <div class="card-body p-4">
+                        <h3 class="h6 fw-semibold mb-3">Most recent entries</h3>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="text-nowrap">Date</th>
+                                        <th>Item</th>
+                                        <th>Type</th>
+                                        <th class="text-end text-nowrap">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($dongThuChi as $dong)
+                                        <tr>
+                                            <td class="text-nowrap">{{ $dong['ngay'] }}</td>
+                                            <td>{{ $dong['tieuDe'] }}</td>
+                                            <td>
+                                                @if($dong['laChi'])
+                                                    <span class="badge text-bg-danger">Out</span>
+                                                @else
+                                                    <span class="badge text-bg-success">In</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-end text-nowrap fw-semibold {{ $dong['laChi'] ? 'text-danger' : 'text-success' }}">{{ $dong['soTienHienThi'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <p class="small text-body-secondary mt-3 mb-0">Hosting costs are billed in USD by Laravel Cloud and are shown in USD exactly as charged. This panel only shows this site's own numbers; client names and internal notes never appear here.</p>
+        </section>
+
         {{-- ===== Contact ===== --}}
         <section id="contact" aria-label="Contact">
             <h2 class="mon-section-title h3 mb-1">✉️ Contact — send a work request</h2>
